@@ -1,0 +1,64 @@
+FRAUD DETECTION POLICY & GUIDELINES v2.1
+=========================================
+
+1. HIGH-RISK TRANSACTION INDICATORS
+-------------------------------------
+1.1 Amount Thresholds
+- Single transaction > 10,000,000 VND requires enhanced verification
+- Cumulative daily transactions > 50,000,000 VND triggers review
+- Cash advance transactions > 5,000,000 VND flagged automatically
+
+1.2 Geographic Risk Factors  
+- Transactions from high-risk countries: NG (Nigeria), KH (Cambodia), RU (Russia), MM (Myanmar)
+- Card-not-present transactions from foreign IP addresses
+- Transaction country mismatch with cardholder residence country
+
+1.3 Time-Based Rules
+- Transactions between 00:00 - 05:00 local time carry 2x risk multiplier
+- More than 3 transactions within 1 hour = velocity alert
+- Weekend late-night transactions in high-risk MCCs flagged
+
+1.4 Merchant Category Codes (MCC) Risk Tiers
+- TIER 1 (Highest Risk): Cash Advance (6010), Wire Transfer (4829), Cryptocurrency (6051)
+- TIER 2 (High Risk): Jewelry (5094), Electronics (5734, 5732), Online Gaming (7994)
+- TIER 3 (Medium Risk): International Airlines (4511), Luxury Hotels (7011)
+- TIER 4 (Low Risk): Grocery (5411), Pharmacy (5912), Restaurant (5812)
+
+2. FRAUD PATTERN DEFINITIONS
+------------------------------
+2.1 Card Testing Pattern
+- 3+ small transactions (< 100,000 VND) within 30 minutes
+- Followed by 1 large transaction > 5,000,000 VND
+- Different merchants, same card
+
+2.2 Account Takeover Indicators
+- Password change + large transaction within 24h
+- New device + transaction > 2,000,000 VND
+- Multiple failed PIN attempts followed by successful transaction
+
+2.3 Synthetic Identity Fraud
+- New account < 30 days with high-value transaction
+- Address mismatch with transaction location
+- No prior transaction history
+
+3. SCORING METHODOLOGY
+------------------------
+Risk Score = (amount_factor * 0.3) + (geo_factor * 0.25) + 
+             (time_factor * 0.2) + (velocity_factor * 0.15) + 
+             (history_factor * 0.1)
+
+Score thresholds:
+- 0.0 - 0.3: Low risk → Auto-approve
+- 0.3 - 0.6: Medium risk → Soft decline / OTP required  
+- 0.6 - 0.8: High risk → Manual review
+- 0.8 - 1.0: Critical → Auto-block + alert
+
+4. CHARGEBACK PREVENTION
+--------------------------
+4.1 Dispute Rate Monitoring
+- Merchant chargeback rate > 1% → watchlist
+- Merchant chargeback rate > 2% → terminate merchant
+
+4.2 3D Secure Requirements
+- Mandatory for transactions > 3,000,000 VND online
+- Mandatory for all international card-not-present transactions
